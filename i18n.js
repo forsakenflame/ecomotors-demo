@@ -10,6 +10,7 @@ window.RA_I18N = {
   kk: {
     skip: 'Каталогқа өту',
     logoAria: 'Ecomotors — жоғарыға',
+    waAria: 'WhatsApp-қа жазу',
     navAria: 'Бөлімдер',
     navCatalog: 'Каталог',
     navOrder: 'Тапсырыспен',
