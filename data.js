@@ -47,20 +47,49 @@ window.RA_FALLBACK = {
   cars: `
 марка,модель,год,пробег_км,цена,кузов,двигатель,коробка,привод,цвет,фото,статус,показывать,старая_цена
 Changan,CS55 Plus,2025,0,9500000,кроссовер,1.5 бензин,робот,передний,красный,"https://drive.google.com/file/d/1hGcBl8-qP4qqZ6kvANRfLKPWPnQq9kYQ/view?usp=sharing, https://drive.google.com/file/d/1Ix7L9wnK4dBJQfUwbeweXDHZYfLbhm7-/view?usp=sharing, https://drive.google.com/file/d/1z3OKmKIs3kKwZ5Ut0VDlmVpjvFBRO6Ba/view?usp=sharing",в наличии,да,
-Changan,CS75 Plus,2026,0,12490000,кроссовер,1.5 бензин,автомат,передний,белый,,в наличии,да,
-Changan,CS75 Plus,2026,0,13290000,кроссовер,2.0 бензин,автомат,передний,серебристый,,в наличии,да,13990000
-Changan,Qiyuan Q07,2026,0,13990000,кроссовер,1.5 гибрид,редуктор,передний,белый,,в наличии,да,
-Deepal,S07,2026,0,15990000,кроссовер,1.5 гибрид,редуктор,задний,белый,,в наличии,да,
-Deepal,S05,2026,0,12990000,кроссовер,электро,редуктор,задний,синий,,под заказ,да,
-Deepal,L07,2025,0,14490000,седан,электро,редуктор,задний,чёрный,,под заказ,да,
-Deepal,G318,2026,0,21990000,кроссовер,1.5 гибрид,редуктор,полный,зелёный,,под заказ,да,
-Changan,Qiyuan A07,2025,0,11490000,седан,электро,редуктор,задний,серый,,под заказ,да,
-Changan,UNI-K,2025,0,17490000,кроссовер,2.0 бензин,автомат,полный,серый,,в наличии,да,
-Changan,UNI-V,2025,0,11790000,седан,1.5 бензин,робот,передний,белый,,бронь,да,
-Changan,X5 Plus,2025,0,8990000,кроссовер,1.5 бензин,робот,передний,серый,,в наличии,да,
-Changan,CS35 Plus,2025,0,8290000,кроссовер,1.4 бензин,робот,передний,красный,,в наличии,да,
-Changan,Alsvin,2025,0,6890000,седан,1.5 бензин,робот,передний,серебристый,,под заказ,да,
-Changan,CS55 Plus,2024,21000,8400000,кроссовер,1.5 бензин,робот,передний,серый,,в наличии,да,
-Changan,X5 Plus,2025,0,8590000,кроссовер,1.5 бензин,робот,передний,чёрный,,продано,да,
+Changan,CS75 Plus,2026,0,12490000,кроссовер,1.5 бензин,автомат,передний,серый,img/cars/cs75-new.webp img/cars/cs75-new-2.webp,в наличии,да,
+Changan,CS75 Plus,2026,0,13290000,кроссовер,2.0 бензин,автомат,передний,серебристый,img/cars/cs75-silver.webp img/cars/cs75-silver-2.webp,в наличии,да,13990000
+Changan,Qiyuan Q07,2026,0,13990000,кроссовер,1.5 гибрид,редуктор,передний,белый,img/cars/q07-white.webp,в наличии,да,
+Deepal,S07,2026,0,15990000,кроссовер,1.5 гибрид,редуктор,задний,белый,img/cars/s07-white.webp,в наличии,да,
+Deepal,S05,2026,0,12990000,кроссовер,электро,редуктор,задний,голубой,img/cars/s05-blue.webp img/cars/s05-blue-2.webp,под заказ,да,
+Deepal,L07,2025,0,14490000,седан,электро,редуктор,задний,белый,img/cars/l07-white.webp img/cars/l07-white-2.webp,под заказ,да,
+Deepal,G318,2026,0,21990000,кроссовер,1.5 гибрид,редуктор,полный,серый,img/cars/g318-green.webp img/cars/g318-green-2.webp,под заказ,да,
+Changan,Qiyuan A07,2025,0,11490000,седан,электро,редуктор,задний,серебристый,img/cars/a07-silver.webp img/cars/a07-silver-2.webp,под заказ,да,
+Changan,UNI-K,2025,0,17490000,кроссовер,2.0 бензин,автомат,полный,серебристый,img/cars/unik-silver.webp,в наличии,да,
+Changan,UNI-V,2025,0,11790000,седан,1.5 бензин,робот,передний,белый,img/cars/univ-white.webp img/cars/univ-white-2.webp,бронь,да,
+Changan,X5 Plus,2025,0,8990000,кроссовер,1.5 бензин,робот,передний,серый,img/cars/x5-gray.webp,в наличии,да,
+Changan,CS35 Plus,2025,0,8290000,кроссовер,1.4 бензин,робот,передний,серый,img/cars/cs35-gray.webp,в наличии,да,
+Changan,Alsvin,2025,0,6890000,седан,1.5 бензин,робот,передний,белый,img/cars/alsvin-white.webp img/cars/alsvin-white-2.webp,под заказ,да,
+Changan,CS55 Plus,2024,21000,8400000,кроссовер,1.5 бензин,робот,передний,серый,img/cars/cs55-gray.webp img/cars/cs55-gray-2.webp,в наличии,да,
+Changan,X5 Plus,2025,0,8590000,кроссовер,1.5 бензин,робот,передний,белый,img/cars/x5-beige.webp,продано,да,
 `
+};
+
+/* Фото для примера из Wikimedia Commons (обрезаны, чужие номера размыты). Автора и лицензию надо показывать - они в окне машины.
+   Когда салон даст свои снимки, заменить и фото, и строки здесь. Формат - файл: [автор, лицензия, страница фото, текст лицензии] */
+window.RA_CREDITS = {
+  "cs75-new": ["Poprace", "CC0", "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_IV_MY2026_IMG01.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "cs75-new-2": ["Poprace", "CC0", "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_IV_MY2026_IMG02.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "cs75-silver": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_IV_003.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "cs75-silver-2": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_IV_002.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "q07-white": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Nevo_Q07_001.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "s07-white": ["Sulthan Naufal", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S07_at_GJAW_2025_in_Indonesia.jpg", "https://creativecommons.org/licenses/by/4.0"],
+  "s05-blue": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Deepal_S05_001.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "s05-blue-2": ["Matti Blume", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S05,_IAA_Summit_2025,_Munich_(20250908-P1049926).jpg", "https://creativecommons.org/licenses/by-sa/4.0/deed.en"],
+  "l07-white": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Deepal_L07_001.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "l07-white-2": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Deepal_L07_002.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "g318-green": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Deepal_G318_001.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "g318-green-2": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Deepal_G318_002.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "a07-silver": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Nevo_A07_003.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "a07-silver-2": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Nevo_A07_004.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "unik-silver": ["Jengtingchen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_UNI-K_001.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "univ-white": ["Woshifongge2006", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_UNI-V_in_a_residential_parking_area_2.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "univ-white-2": ["Retired electrician", "CC0", "https://commons.wikimedia.org/wiki/File:Moscow,_Changan_Uni-V,_Aug_2025_01.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "x5-gray": ["JustAnotherCarDesigner", "CC0", "https://commons.wikimedia.org/wiki/File:Oshan_X5_Plus_010.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"],
+  "cs35-gray": ["Randolph1981", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_CS35_Plus_parked_at_a_rest_area.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "alsvin-white": ["Jengtingchen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_Alsvin_II_001.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "alsvin-white-2": ["Jengtingchen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_Alsvin_II_002.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "cs55-gray": ["Anonymousfox36", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_CS55_Plus_II_IMG005.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "cs55-gray-2": ["Anonymousfox36", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Changan_CS55_Plus_II_IMG006.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "x5-beige": ["Quzhouliulian", "CC0", "https://commons.wikimedia.org/wiki/File:Oshan_X5_Plus_011.jpg", "http://creativecommons.org/publicdomain/zero/1.0/deed.en"]
 };
