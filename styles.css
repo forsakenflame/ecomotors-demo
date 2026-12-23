@@ -782,12 +782,13 @@ h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var
 .show { order: 2; --sh-ink: #2a1c10; --sh-soft: #5f4c3a; --sh-bg: linear-gradient(180deg, transparent 66%, #dcc6a6 66.2%, #ead9bf 100%), repeating-linear-gradient(90deg, rgba(122, 78, 38, .15) 0 2px, transparent 2px 6px, rgba(255, 255, 255, .25) 6px 8px, transparent 8px 34px), linear-gradient(180deg, #f8f0e2, #ecdcc3); --sh-tabs: rgba(255, 252, 246, .9); --sh-on: linear-gradient(180deg, #b4662c, #8f4a18); --sh-onsh: inset 0 1px 0 rgba(255,255,255,.4), 0 8px 16px -8px rgba(143, 74, 24, .8); --sh-onink: #fff; --sh-nav: rgba(255, 252, 246, .92); overflow: hidden; padding-top: 0; }
 .show__head { text-align: center; padding-top: clamp(28px, 3.4vw, 48px); } .show__name { font: 500 clamp(34px, 3.9vw, 54px)/1.05 var(--font-d); letter-spacing: -.03em; }
 .show__podium { position: absolute; left: 50%; bottom: 96px; width: 76%; aspect-ratio: 5 / 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #fffaf0, #f3e6cf 78%, #d8bd97 79%, #f7ecd9 100%); box-shadow: 0 14px 22px -12px rgba(90, 55, 20, .5); }
-.show__track { padding-inline: 15%; }
+.show__track { padding-inline: 15%; top: 30px; } /* машина стоит на подиуме, а не у его края */
+.show__tabs { z-index: 3; }
 .show__tabs { border-radius: 999px; box-shadow: 0 8px 20px -14px rgba(90, 55, 20, .7); } .show__thumb, .show__tab { border-radius: 999px; }
 .budget__sum { font: 500 clamp(32px, 3vw, 42px)/1.1 var(--font-d); letter-spacing: -.03em; }
 .budget__bars { gap: 6px; } .budget__bars i { border-radius: 99px 99px 0 0; }
 @media (max-width: 960px) { .finder { grid-template-columns: minmax(0, 1fr); } .show { order: 0; } }
-@media (max-width: 600px) { .show__track { padding-inline: 6%; } .show__podium { width: 92%; bottom: 82px; } }
+@media (max-width: 600px) { .show__track { padding-inline: 6%; top: 14px; } .show__podium { width: 92%; bottom: 82px; } }
 /* если в каталоге всего два вида кузова — пара стоит по центру */
 .show__all[data-n="2"] .p0 { left: 35%; width: 66%; } .show__all[data-n="2"] .p1 { left: 0; width: 60%; bottom: 23%; }
 .show__all[data-n="1"] .p0 { left: 10%; width: 80%; }
