@@ -843,6 +843,7 @@ input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]:
 .js .c3:not(.is-on) { visibility: hidden; }
 .c3 img, .c3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .c3.is-3d img { opacity: 0; }
+.c3 img, .c3 canvas { -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }   /* тень и отражение не обрываются по краю */
 .pass { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .pass .c3 { width: min(820px, 100%); }
 @media (max-width: 600px) { .pass .c3 { width: 112%; margin-inline: -6%; } }
@@ -885,7 +886,9 @@ input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]:
 .hero__lead { margin-top: 20px; color: var(--ink-soft); max-width: 40ch; font-size: 18px; }
 .hero__btns { margin-top: 28px; }
 .hero__rating { margin-top: 12px; color: var(--ink-soft); } .hero__stars { color: var(--accent-text); }
-.hero .c3 { order: 1; width: 112%; margin: 9vh -8% 0 -4%; }
+/* полоса, по которой едет седан: на компьютере он выезжает из-за светлой стены и не закрывает текст */
+.hero__lane { order: 1; --l: max(var(--pad), calc(50vw - 640px)); margin: 0 calc(-1 * clamp(20px, 4vw, 64px)) 0 calc(-1 * var(--l)); padding: 9vh 0 0 var(--l); -webkit-mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
+.hero .c3 { width: 103%; margin: 0 0 0 -4%; }
 .route { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 22px; border-radius: 999px; background: rgba(255, 252, 246, .82); border: 1px solid var(--line); font-weight: 600; }
 .route__line { position: relative; height: 26px; background: linear-gradient(90deg, #c9956a 0 10px, transparent 10px 18px) 0 50% / 18px 2px repeat-x; text-align: center; font-size: 14px; line-height: 26px; }
 .route__line b { position: relative; z-index: 1; background: #fbf5ea; padding: 0 12px; font-weight: 600; color: var(--accent-text); }
@@ -893,12 +896,21 @@ input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]:
 .route__line i::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: #9a4f16; box-shadow: 0 0 0 5px rgba(154, 79, 22, .18); }
 @keyframes route { from { transform: none; opacity: 0; } 6%, 92% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .route__line i { animation: none; } }
-.gift .pass { margin-top: 10px; padding-top: 5%; }
+/* сцена вручения: тёмный зал во всю ширину, медные световые ворота загораются, когда кроссовер остановился */
+.gift .pass { isolation: isolate; overflow: hidden; width: 100vw; margin: 34px calc(50% - 50vw) 30px; padding: clamp(28px, 5vw, 70px) 0 clamp(14px, 2.4vw, 34px); background: radial-gradient(60% 70% at 50% 62%, #4b382a 0%, transparent 100%), linear-gradient(180deg, #17110d 0%, #2a1f18 71%, #3a2b20 71.3%, #1a130e 100%); }
+.gift .pass .c3 { width: min(1000px, 86vw); }
+.gates { position: absolute; z-index: -1; left: 50%; bottom: 28.8%; width: min(1240px, 128vw); height: auto; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.gates path { fill: none; stroke: #ffc99a; stroke-width: 5; opacity: .1; filter: drop-shadow(0 0 7px #ff9d52) drop-shadow(0 0 22px rgba(255, 140, 60, .7)); transition: opacity .9s calc(var(--i) * .22s) var(--ease); }
+.is-lit .gates path { opacity: calc(1 - var(--i) * .24); }
+.beam { position: absolute; z-index: -1; left: 50%; bottom: 0; width: min(1100px, 110vw); height: 34%; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(255, 190, 130, .34), transparent); opacity: 0; transition: opacity 1.4s .3s var(--ease); pointer-events: none; }
+.is-lit .beam { opacity: 1; }
+@media (max-width: 600px) { .gift .pass { padding: 44px 0 14px; } .gift .pass .c3 { width: 108vw; margin-inline: 0; } .gates { width: 150vw; } }
+@media (prefers-reduced-motion: reduce) { .gates path, .beam { transition: none; } }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0; align-items: start; }
   .hero__room { background: linear-gradient(180deg, transparent 74%, rgba(120, 84, 50, .16) 74.2%, transparent 100%), repeating-linear-gradient(90deg, rgba(122, 78, 38, .13) 0 2px, transparent 2px 5px, rgba(255, 255, 255, .22) 5px 7px, transparent 7px 30px), linear-gradient(180deg, #f8f1e6 0%, #f1e2cb 45%, #dfc09a 100%); }
   .hero__room svg { display: none; }
-  .hero__text { order: 1; } .hero .c3 { order: 2; width: 118%; margin: 6% -9% 0; } .route { align-self: end; padding: 10px 16px; gap: 10px; font-size: 14px; }
+  .hero__text { order: 1; } .hero__lane { order: 2; margin: 0; padding: 0; -webkit-mask: none; mask: none; } .hero .c3 { width: 118%; margin: 6% -9% 0; } .route { align-self: end; padding: 10px 16px; gap: 10px; font-size: 14px; }
 }
 h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var(--font-t); letter-spacing: -.01em; }
 /* невысокий экран телефона (Safari с панелями): машина должна быть видна сразу */
@@ -996,3 +1008,4 @@ h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var
 @media (hover: hover) { .gal__credit a:hover { text-decoration-thickness: 2px; } }
 .gal__track:has(.gal__slide--photo) ~ .gal__dots span { background: rgba(255, 255, 255, .55); box-shadow: 0 0 3px rgba(0, 0, 0, .6); }
 .gal__track:has(.gal__slide--photo) ~ .gal__dots span.is-on { background: #fff; }
+@media (max-width: 400px) { .route { gap: 8px; padding-inline: 14px; font-size: 13px; } .route__line { font-size: 12.5px; } .route__line b { padding: 0 6px; white-space: nowrap; } }
