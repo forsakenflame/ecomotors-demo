@@ -35,13 +35,13 @@ function run(box) {
       }
       box.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(slope * 180 / Math.PI).toFixed(2)}deg) scale(${s.toFixed(4)})`;
     } else {
-      const a = 1 - Math.sin(clamp((pos - 0.04) / 0.42) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
+      const a = 1 - Math.sin(clamp((pos - 0.02) / 0.32) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
       x = a * (G.vw - G.x + 20) - b * (G.x + G.w + 20); roll = -x / G.px; turn = Math.max(inOut(a), clamp(b * 3)); to = b > 0 ? 0 : 0.05;
       // стоит посередине — медленно поворачивается вслед за прокруткой
       box.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     }
     if (!hero && begun) {
-      if (!shown && pos > 0.36 && pos < 0.7) { shown = true; box.parentElement.classList.add('is-lit'); if (c3) c3.present(); }
+      if (!shown && pos > 0.31 && pos < 0.7) { shown = true; box.parentElement.classList.add('is-lit'); if (c3) c3.present(); }
       else if (shown && (pos < 0.12 || pos > 0.95)) { shown = false; box.parentElement.classList.remove('is-lit'); if (c3) c3.hide(); }   // уехала за край — в следующий раз всё повторится
     }
     if (c3) c3.follow(turn, roll, to);

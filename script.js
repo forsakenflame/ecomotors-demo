@@ -116,35 +116,6 @@
   const watch = (el) => (io ? io.observe(el) : el.classList.add('is-in'));
   $$('.reveal').forEach(watch);
 
-  /* ---------- Цифры салона: числа с data-count досчитываются при появлении ---------- */
-  const factsEl = $('#facts');
-  if (factsEl) {
-    const nums = $$('.fact__num[data-count]', factsEl);
-    const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = (el, v) => { el.textContent = String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (el.hasAttribute('data-plus') ? '+' : ''); };
-    const runFacts = () => {
-      factsEl.classList.add('is-in');
-      if (lessMotion) return;
-      const t0 = performance.now(), dur = 1600;
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-        nums.forEach((el) => show(el, Math.max(+el.dataset.count * e, el.dataset.count < 10 ? 1 : 0)));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      nums.forEach((el) => show(el, el.dataset.count < 10 ? 1 : 0));
-      requestAnimationFrame(step);
-    };
-    if (io) new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { obs.disconnect(); runFacts(); } }, { threshold: 0.35 }).observe(factsEl);
-    else factsEl.classList.add('is-in');
-  }
-
-  /* ---------- Вручение: бант завязывается, когда машина видна ---------- */
-  const giftStage = $('#giftStage');
-  if (giftStage) {
-    if (io) new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { obs.disconnect(); giftStage.classList.add('is-tied'); } }, { threshold: 0.45 }).observe(giftStage);
-    else giftStage.classList.add('is-tied');
-  }
-
   /* ---------- Таблица: разбор CSV ---------- */
   const colKey = (h) => {
     const s = String(h || '').trim().toLowerCase().replace(/ё/g, 'е');
@@ -303,7 +274,7 @@
   /* ---------- Каталог ---------- */
   const carsEl = $('#cars');
   const moreBtn = $('#more');
-  const PAGE = 8;
+  const PAGE = matchMedia('(max-width: 600px)').matches ? 4 : 8; // на телефоне карточки в один столбик — показываем меньше
   let fBody = 'all', fMax = Infinity, sortBy = 'new', shown = PAGE, fBrand = 'all', query = '', favOnly = false, evOnly = false;
   // список сравнения (до 3 машин) тоже хранится в браузере
   let cmp = [];
@@ -1145,9 +1116,9 @@
     if (!modalCar) return;
     const p = $('#cPrice');
     p.value = Math.min(+p.max, Math.max(+p.min, Math.round(modalCar.price / 10000) * 10000));
+    const from = lastFocus;
     closeModal();
-    calc(true);
-    setTimeout(() => goTo('credit'), 120);
+    openWin('credit', from);
   });
 
   /* ---------- Калькулятор ---------- */
@@ -1285,11 +1256,62 @@
     if (fBody !== 'all') pickForm.body.value = fBody;
     const cap = fMax === Infinity ? 0 : fMax;
     if (cap && !pickForm.budget.value) pickForm.budget.value = cap.toLocaleString('ru-RU').replace(/\s/g, ' ');
-    goTo('pickReq');
-    setTimeout(() => pickForm.wish.focus({ preventScroll: true }), 1300);
+    openWin('pick', $('[data-pick]'));
   }
 
-  /* ---------- Дорога «Продать авто»: машинка едет при прокрутке ---------- */
+  /* ---------- Окна на весь экран: кредит (#credit), trade-in (#sell), подбор (#pick) ----------
+     Открываются «волной» от нажатой кнопки. «Назад» закрывает окно, ссылка вида …/#credit открывает его сразу. */
+  const WINS = ['credit', 'sell', 'pick'];
+  let winOpen = null, winFrom = null, winTimer = 0;
+  const winBare = () => location.pathname + location.search;
+  const showWin = (id, from) => {
+    const w = document.getElementById(id); if (!w || winOpen === w) return;
+    if (winOpen) hideWin(true);
+    $$('.win').forEach((x) => { if (x !== w) x.hidden = true; });
+    clearTimeout(winTimer); winOpen = w; winFrom = from || null;
+    const r = from && from.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    const x = r && r.width ? Math.min(W, Math.max(0, r.left + r.width / 2)) : W / 2, y = r && r.width ? Math.min(H, Math.max(0, r.top + r.height / 2)) : H / 2;
+    const R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 4;
+    $('.win__wave', w).style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px`;
+    const ok = $('.form__ok', w); if (ok) ok.hidden = true;
+    w.hidden = false; $('.win__in', w).scrollTop = 0; w.classList.remove('is-done'); void w.offsetWidth; w.classList.add('is-open');
+    document.body.classList.add('is-locked');
+    $$('body > *').forEach((el) => { if (el !== w && el.tagName !== 'SCRIPT') el.inert = true; });
+    $('[data-wclose]', w).focus({ preventScroll: true });
+    winTimer = setTimeout(() => w.classList.add('is-done'), reduced ? 0 : 700); // после волны фон обычный: экран можно повернуть
+    if (id === 'credit') { shownPay = 0; calc(true); }
+    updateBar();
+  };
+  const hideWin = (fast) => {
+    const w = winOpen; if (!w) return;
+    clearTimeout(winTimer); winOpen = null;
+    w.classList.remove('is-done'); void w.offsetWidth; w.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    $$('body > *').forEach((el) => { el.inert = false; });
+    if (winFrom && winFrom.isConnected) winFrom.focus({ preventScroll: true });
+    if (fast || reduced) w.hidden = true; else winTimer = setTimeout(() => { w.hidden = true; }, 640);
+    updateBar();
+  };
+  const openWin = (id, from) => {
+    if (winOpen) return;
+    try { history.pushState({ win: id }, '', winBare() + '#' + id); } catch (e) {}
+    showWin(id, from);
+  };
+  const closeWin = () => {
+    if (!winOpen) return;
+    if (history.state && history.state.win) { history.back(); return; }
+    try { history.replaceState(null, '', winBare()); } catch (e) {}
+    hideWin();
+  };
+  addEventListener('popstate', () => { const id = location.hash.slice(1); if (WINS.includes(id)) showWin(id); else hideWin(); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1);
+    if (id && WINS.includes(id)) { e.preventDefault(); e.stopPropagation(); setMenu(false); openWin(id, a); return; }
+    if (e.target.closest('[data-wclose]')) closeWin();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && winOpen) { e.stopPropagation(); closeWin(); } }, true);
+
+  /* ---------- Дорога «Под заказ»: машинка едет при прокрутке ---------- */
   const road = $('#road'), fillEl = $('#roadFill'), roadCar = $('#roadCar');
   const steps = $$('.step', road);
   let target = 0, current = 0, roadRaf = 0, lastT = 0;
@@ -1353,7 +1375,7 @@
   if (io) new IntersectionObserver((en) => { contactsSeen = en[0].isIntersecting; updateBar(); }, { threshold: 0.15 }).observe($('#contacts'));
   // панель появляется, когда первый экран с его кнопками уехал вверх, и прячется у контактов и в окне машины
   function updateBar() {
-    const show = window.scrollY > window.innerHeight * 0.6 && !contactsSeen && modal.hidden && cmpEl.hidden && !nav.classList.contains('is-open');
+    const show = window.scrollY > window.innerHeight * 0.6 && !contactsSeen && modal.hidden && cmpEl.hidden && !winOpen && !nav.classList.contains('is-open');
     bar.classList.toggle('is-shown', show);
   }
 
@@ -1383,6 +1405,7 @@
   updateBar();
   syncCmp();
   openFromUrl();
+  if (WINS.includes(location.hash.slice(1))) showWin(location.hash.slice(1));
   window.addEventListener('resize', () => { measureRoad(); onScrollRoad(); drawRoad(); });
   if (document.fonts) document.fonts.ready.then(() => { measureRoad(); drawRoad(); });
 })();
