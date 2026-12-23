@@ -605,10 +605,6 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 /* ---------- Вручение с красным бантом ---------- */
 .gift { background: linear-gradient(180deg, var(--bg-2), var(--bg)); overflow: hidden; }
 
-/* потолок как в зале Ecomotors: решётка световых панелей, загорается как лампа */
-.panels { pointer-events: none; filter: drop-shadow(0 0 6px rgba(255, 226, 204, .7)); }
-.panels__lit { fill: #fff8f1; stroke: #fff; stroke-width: .3; }
-.panels__glow { fill: none; stroke: #ffdcc2; stroke-width: 2.6; opacity: .22; stroke-linejoin: round; }
 
 /* ---------- Под заказ ---------- */
 .order__end { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: clamp(28px, 4vw, 40px); }
@@ -677,8 +673,6 @@ input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]:
 @media (hover: hover) { .btn--accent:hover { background: linear-gradient(180deg, #c27236, #9c531e); } .btn--ghost:hover { color: #6d3710; } }
 .hero { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0 clamp(20px, 4vw, 64px); align-items: center; padding-inline: max(var(--pad), calc(50vw - 640px)); }
 .hero__room { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, transparent 66%, rgba(120, 84, 50, .16) 66.2%, rgba(255, 250, 242, .2) 100%), linear-gradient(90deg, transparent 38%, #f7efe2 60%), repeating-linear-gradient(90deg, rgba(122, 78, 38, .17) 0 2px, transparent 2px 5px, rgba(255, 255, 255, .22) 5px 7px, transparent 7px 34px), linear-gradient(100deg, #d9b78f 0%, #e7cfae 38%, #f4e8d6 60%, #f8f1e6 100%); }
-.hero__room svg { position: absolute; left: max(2vw, calc(50vw - 700px)); top: calc(var(--head-h) + 6px); width: min(50vw, 640px); margin-left: 3vw; opacity: .9; height: auto; overflow: visible; }
-.panels__lit { fill: #fffdf8; stroke: #c9a47a; stroke-width: .4; }
 .hero__text { order: 2; }
 .hero__place { font-size: 15px; color: var(--ink-soft); }
 .hero__title { font: 500 clamp(42px, 4.9vw, 76px)/1.02 var(--font-d); letter-spacing: -.035em; margin-top: 16px; }
@@ -687,7 +681,7 @@ input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]:
 .hero__btns { margin-top: 28px; }
 .hero__rating { margin-top: 12px; color: var(--ink-soft); } .hero__stars { color: var(--accent-text); }
 /* полоса, по которой едет седан: на компьютере он выезжает из-за светлой стены и не закрывает текст */
-.hero__lane { order: 1; --l: max(var(--pad), calc(50vw - 640px)); margin: 0 calc(-1 * clamp(20px, 4vw, 64px)) 0 calc(-1 * var(--l)); padding: 9vh 0 0 var(--l); -webkit-mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
+.hero__lane { order: 1; --l: max(var(--pad), calc(50vw - 640px)); margin: 0 calc(-1 * clamp(20px, 4vw, 64px)) 0 calc(-1 * var(--l)); padding: 2vh 0 0 var(--l); -webkit-mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
 .hero .c3 { width: 103%; margin: 0 0 0 -4%; }
 .route { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 22px; border-radius: 999px; background: rgba(255, 252, 246, .82); border: 1px solid var(--line); font-weight: 600; }
 .route__line { position: relative; height: 26px; background: linear-gradient(90deg, #c9956a 0 10px, transparent 10px 18px) 0 50% / 18px 2px repeat-x; text-align: center; font-size: 14px; line-height: 26px; }
@@ -709,7 +703,6 @@ input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]:
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0; align-items: start; }
   .hero__room { background: linear-gradient(180deg, transparent 74%, rgba(120, 84, 50, .16) 74.2%, transparent 100%), repeating-linear-gradient(90deg, rgba(122, 78, 38, .13) 0 2px, transparent 2px 5px, rgba(255, 255, 255, .22) 5px 7px, transparent 7px 30px), linear-gradient(180deg, #f8f1e6 0%, #f1e2cb 45%, #dfc09a 100%); }
-  .hero__room svg { display: none; }
   .hero__text { order: 1; } .hero__lane { order: 2; margin: 0; padding: 0; -webkit-mask: none; mask: none; } .hero .c3 { width: 118%; margin: 6% -9% 0; } .route { align-self: end; padding: 10px 16px; gap: 10px; font-size: 14px; }
 }
 h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var(--font-t); letter-spacing: -.01em; }
@@ -787,19 +780,18 @@ h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var
 /* ---- стиль этого салона ---- */
 .finder { border-radius: 28px; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); }
 .show { order: 2; --sh-ink: #2a1c10; --sh-soft: #5f4c3a; --sh-bg: linear-gradient(180deg, transparent 66%, #dcc6a6 66.2%, #ead9bf 100%), repeating-linear-gradient(90deg, rgba(122, 78, 38, .15) 0 2px, transparent 2px 6px, rgba(255, 255, 255, .25) 6px 8px, transparent 8px 34px), linear-gradient(180deg, #f8f0e2, #ecdcc3); --sh-tabs: rgba(255, 252, 246, .9); --sh-on: linear-gradient(180deg, #b4662c, #8f4a18); --sh-onsh: inset 0 1px 0 rgba(255,255,255,.4), 0 8px 16px -8px rgba(143, 74, 24, .8); --sh-onink: #fff; --sh-nav: rgba(255, 252, 246, .92); overflow: hidden; padding-top: 0; }
-.show__lamp { display: block; width: 88%; margin: 0 auto; height: auto; fill: #fffef9; stroke: #cfae84; stroke-width: 1.5; filter: drop-shadow(0 10px 22px rgba(255, 250, 235, .95)); }
-.show__head { text-align: center; padding-top: 10px; } .show__name { font: 500 clamp(34px, 3.9vw, 54px)/1.05 var(--font-d); letter-spacing: -.03em; }
+.show__head { text-align: center; padding-top: clamp(28px, 3.4vw, 48px); } .show__name { font: 500 clamp(34px, 3.9vw, 54px)/1.05 var(--font-d); letter-spacing: -.03em; }
 .show__podium { position: absolute; left: 50%; bottom: 96px; width: 76%; aspect-ratio: 5 / 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #fffaf0, #f3e6cf 78%, #d8bd97 79%, #f7ecd9 100%); box-shadow: 0 14px 22px -12px rgba(90, 55, 20, .5); }
 .show__track { padding-inline: 15%; }
 .show__tabs { border-radius: 999px; box-shadow: 0 8px 20px -14px rgba(90, 55, 20, .7); } .show__thumb, .show__tab { border-radius: 999px; }
 .budget__sum { font: 500 clamp(32px, 3vw, 42px)/1.1 var(--font-d); letter-spacing: -.03em; }
 .budget__bars { gap: 6px; } .budget__bars i { border-radius: 99px 99px 0 0; }
 @media (max-width: 960px) { .finder { grid-template-columns: minmax(0, 1fr); } .show { order: 0; } }
-@media (max-width: 600px) { .show__lamp { width: 96%; } .show__track { padding-inline: 6%; } .show__podium { width: 92%; bottom: 82px; } }
+@media (max-width: 600px) { .show__track { padding-inline: 6%; } .show__podium { width: 92%; bottom: 82px; } }
 /* если в каталоге всего два вида кузова — пара стоит по центру */
 .show__all[data-n="2"] .p0 { left: 35%; width: 66%; } .show__all[data-n="2"] .p1 { left: 0; width: 60%; bottom: 23%; }
 .show__all[data-n="1"] .p0 { left: 10%; width: 80%; }
-@media (max-width: 600px) { .finder__side { padding: 14px 16px 16px; gap: 12px; } .budget__month { margin-top: 2px; } .budget__bars { height: 46px; margin-top: 6px; } .show__lamp { margin-top: -26px; } .show__head { padding-top: 4px; } .show__info { margin-top: 2px; } .show__stage { margin-top: -14px; } }
+@media (max-width: 600px) { .finder__side { padding: 14px 16px 16px; gap: 12px; } .budget__month { margin-top: 2px; } .budget__bars { height: 46px; margin-top: 6px; } .show__head { padding-top: 14px; } .show__info { margin-top: 2px; } .show__stage { margin-top: -14px; } }
 
 /* Подпись автора на фото-примере (окно машины) */
 .gal__credit { position: absolute; left: 10px; bottom: 28px; z-index: 1; max-width: calc(100% - 76px); padding: 5px 9px; border-radius: 8px; background: rgba(8, 10, 14, .72); color: #fff; font: 500 12px/1.35 var(--font-t); letter-spacing: 0; cursor: default; overflow-wrap: anywhere; }

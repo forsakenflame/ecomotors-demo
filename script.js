@@ -406,7 +406,7 @@
     tabsEl.style.setProperty('--n', slides.length);
     tabsEl.innerHTML = '<span class="show__thumb" aria-hidden="true"></span>' + slides.map((b) => `<button type="button" class="show__tab" data-body="${b}" aria-pressed="false">${b === 'all'
       ? '<svg class="show__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg>'
-      : `<img class="show__ic show__ic--car" src="img/mini-${b}.webp?v=1" alt="" width="324" height="135" decoding="async" draggable="false">`}<span class="show__lbl">${esc(d[b])}</span><span class="show__n"></span></button>`).join('');
+      : `<img class="show__ic show__ic--car" src="img/mini-${b}.webp?v=2" alt="" width="324" height="135" decoding="async" draggable="false">`}<span class="show__lbl">${esc(d[b])}</span><span class="show__n"></span></button>`).join('');
     const prices = cars.map((c) => c.price).filter((p) => p > 0);
     bMin = Math.ceil((prices.length ? Math.min(...prices) : 5e6) / STEP) * STEP;
     bMax = Math.max(bMin + STEP * 4, Math.ceil((prices.length ? Math.max(...prices) : 25e6) / STEP) * STEP);
