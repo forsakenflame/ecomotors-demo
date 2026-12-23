@@ -952,7 +952,7 @@ h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var
 .show__tab[aria-pressed="true"] { color: var(--sh-onink); }
 .show__tab.is-zero:not([aria-pressed="true"]) { opacity: .5; }
 .show__tab:active { transform: scale(.94); }
-.show__ic { height: 22px; width: 22px; fill: currentColor; } .show__ic--car { width: min(62px, 92%); }
+.show__ic { height: 22px; width: 22px; margin-block: 10.5px; fill: currentColor; } .show__ic--car { margin-block: 0; width: min(104px, 100%); height: auto; aspect-ratio: 324 / 135; object-fit: contain; }
 .show__lbl { font-size: 13px; font-weight: 600; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .show__n { font-size: 13px; line-height: 1.2; min-height: 1.2em; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
@@ -980,7 +980,7 @@ h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var
   .show__stage { margin-top: 0; }
   .show__nav { display: none; } /* на телефоне листают пальцем */
   .show__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* название крупно написано над машиной */
-  .show__tab { min-height: 58px; }
+  .show__tab { min-height: 58px; } .show__ic { margin-block: 5px; } .show__ic--car { margin-block: 0; height: 32px; width: min(84px, 100%); aspect-ratio: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .show__head.is-swap > * { animation: none; } .show__thumb, .budget__bars i { transition: none; } }
 
@@ -992,7 +992,6 @@ h3, .car__price, .modal__price, .calc__result b, .calc output { font-family: var
 .show__podium { position: absolute; left: 50%; bottom: 96px; width: 76%; aspect-ratio: 5 / 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #fffaf0, #f3e6cf 78%, #d8bd97 79%, #f7ecd9 100%); box-shadow: 0 14px 22px -12px rgba(90, 55, 20, .5); }
 .show__track { padding-inline: 15%; }
 .show__tabs { border-radius: 999px; box-shadow: 0 8px 20px -14px rgba(90, 55, 20, .7); } .show__thumb, .show__tab { border-radius: 999px; }
-.show__ic--car { --car: #a98f74 !important; }
 .budget__sum { font: 500 clamp(32px, 3vw, 42px)/1.1 var(--font-d); letter-spacing: -.03em; }
 .budget__bars { gap: 6px; } .budget__bars i { border-radius: 99px 99px 0 0; }
 @media (max-width: 960px) { .finder { grid-template-columns: minmax(0, 1fr); } .show { order: 0; } }
